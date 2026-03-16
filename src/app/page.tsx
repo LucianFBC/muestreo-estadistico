@@ -54,7 +54,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50 to-white">
       {/* ── Header ── */}
-      <header className="border-b border-indigo-100 bg-white/80 backdrop-blur sticky top-0 z-10 shadow-sm">
+      <header className="border-b border-indigo-100 bg-white/80 backdrop-blur sticky top-0 z-10 shadow-sm print:hidden">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-4 flex items-center gap-3">
           <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center">
             <span className="text-white font-bold text-sm">n</span>
@@ -70,9 +70,9 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
+      <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10 print:py-0">
         {/* ── Hero text ── */}
-        <div className="mb-8 text-center">
+        <div className="mb-8 text-center print:hidden">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Calculate Your Sample Size
           </h2>
@@ -84,7 +84,7 @@ export default function Home() {
         </div>
 
         {/* ── Type selector cards ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 print:hidden">
           {TABS.map((tab) => (
             <button
               key={tab.id}

@@ -37,13 +37,25 @@ export function ResultCard({ result }: ResultCardProps) {
     FORMULA_LABELS[result.formulaUsed] ?? result.formulaUsed;
 
   return (
-    <div className="mt-8 rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-lg overflow-hidden">
+    <div className="mt-8 rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-lg overflow-hidden relative print:shadow-none print:border-gray-300 print:bg-white">
       {/* Header */}
-      <div className="bg-indigo-600 px-6 py-4">
-        <h2 className="text-lg font-semibold text-white">Calculation Results</h2>
-        {result.note && (
-          <p className="text-indigo-200 text-sm mt-0.5">{result.note}</p>
-        )}
+      <div className="bg-indigo-600 px-6 py-4 flex justify-between items-center print:bg-gray-100 print:text-black">
+        <div>
+          <h2 className="text-lg font-semibold text-white print:text-black">Calculation Results</h2>
+          {result.note && (
+            <p className="text-indigo-200 text-sm mt-0.5 print:text-gray-600">{result.note}</p>
+          )}
+        </div>
+        <button
+          onClick={() => window.print()}
+          className="print:hidden bg-white/20 hover:bg-white/30 text-white text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-2"
+          title="Print or Save as PDF"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Export
+        </button>
       </div>
 
       {/* Main metrics */}
@@ -148,15 +160,29 @@ interface FormFieldProps {
   id: string;
   error?: string;
   hint?: string;
+  tooltip?: string;
   children: React.ReactNode;
 }
 
-export function FormField({ label, id, error, hint, children }: FormFieldProps) {
+export function FormField({ label, id, error, hint, tooltip, children }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-gray-700">
-        {label}
-      </label>
+      <div className="flex items-center gap-1.5">
+        <label htmlFor={id} className="text-sm font-medium text-gray-700">
+          {label}
+        </label>
+        {tooltip && (
+          <div className="group relative flex items-center">
+            <svg className="w-4 h-4 text-gray-400 hover:text-indigo-500 cursor-help transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-gray-900 text-white text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20 pointer-events-none text-center">
+              {tooltip}
+              <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></div>
+            </div>
+          </div>
+        )}
+      </div>
       {children}
       {hint && !error && <p className="text-xs text-gray-400">{hint}</p>}
       {error && <p className="text-xs text-red-500">{error}</p>}

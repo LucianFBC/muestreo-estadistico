@@ -81,26 +81,26 @@ export default function MeanForm() {
           <Input id="Z" type="number" step="any" error={!!errors.Z} {...register("Z", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Standard Deviation (σ)" id="sigma" error={errors.sigma?.message} hint="Population or estimated standard deviation.">
+        <FormField label="Standard Deviation (σ)" id="sigma" error={errors.sigma?.message} hint="Population or estimated standard deviation." tooltip="If unknown, you can use a pilot study estimate or (Max - Min) / 4.">
           <Input id="sigma" type="number" step="any" min="0.0001" placeholder="e.g. 10" error={!!errors.sigma} {...register("sigma", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Margin of Error (E)" id="E" error={errors.E?.message} hint="Maximum acceptable error around the estimate.">
+        <FormField label="Margin of Error (E)" id="E" error={errors.E?.message} hint="Maximum acceptable error around the estimate." tooltip="The maximum distance you are willing to allow from the true population mean.">
           <Input id="E" type="number" step="any" min="0.0001" placeholder="e.g. 2" error={!!errors.E} {...register("E", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Population Size (N) — optional" id="N" error={errors.N?.message} hint="Leave blank for infinite population assumption.">
+        <FormField label="Population Size (N) — optional" id="N" error={errors.N?.message} hint="Leave blank for infinite population assumption." tooltip="Required only if the total population is small enough that sampling without replacement affects variance (surveying >5% of N).">
           <Input id="N" type="number" step="1" min="1" placeholder="e.g. 500 (leave blank for infinite)" error={!!errors.N} {...register("N", { valueAsNumber: true })} />
         </FormField>
 
         <hr className="border-gray-200" />
         <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (optional)</p>
 
-        <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="Expected proportion of non-responses, e.g. 0.1 = 10%.">
+        <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="Expected proportion of non-responses, e.g. 0.1 = 10%." tooltip="Increases initial sample size to guarantee you end up with enough valid responses.">
           <Input id="nonResponseRate" type="number" step="any" min="0" max="0.9999" placeholder="e.g. 0.1" error={!!errors.nonResponseRate} {...register("nonResponseRate", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Design Effect (DEFF)" id="designEffect" error={errors.designEffect?.message} hint="Cluster or complex sampling multiplier, ≥ 1.">
+        <FormField label="Design Effect (DEFF)" id="designEffect" error={errors.designEffect?.message} hint="Cluster or complex sampling multiplier, ≥ 1." tooltip="Used for complex designs (e.g. cluster sampling) to compensate for loss of variance compared to simple random sampling (SRS).">
           <Input id="designEffect" type="number" step="any" min="1" placeholder="e.g. 1.2" error={!!errors.designEffect} {...register("designEffect", { valueAsNumber: true })} />
         </FormField>
 

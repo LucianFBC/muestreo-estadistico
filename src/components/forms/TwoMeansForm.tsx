@@ -113,12 +113,12 @@ export default function TwoMeansForm() {
           </FormField>
         </div>
 
-        <FormField label="Minimum Detectable Difference (δ)" id="delta" error={errors.delta?.message} hint="The smallest meaningful difference between the two group means.">
+        <FormField label="Minimum Detectable Difference (δ)" id="delta" error={errors.delta?.message} hint="The smallest meaningful difference between the two group means." tooltip="The effect size or delta you want the study to be able to detect reliably.">
           <Input id="delta" type="number" step="any" placeholder="e.g. 5" error={!!errors.delta} {...register("delta", { valueAsNumber: true })} />
         </FormField>
 
         <hr className="border-gray-200" />
-        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (optional)</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (per group)</p>
 
         <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="e.g. 0.1 = 10%">
           <Input id="nonResponseRate" type="number" step="any" min="0" max="0.9999" placeholder="e.g. 0.1" error={!!errors.nonResponseRate} {...register("nonResponseRate", { valueAsNumber: true })} />

@@ -82,11 +82,11 @@ export default function ProportionForm() {
           <Input id="Z" type="number" step="any" error={!!errors.Z} {...register("Z", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Expected Proportion (p) — optional" id="p" error={errors.p?.message} hint="Value between 0 and 1. Leave blank to use p = 0.5 (conservative).">
+        <FormField label="Expected Proportion (p) — optional" id="p" error={errors.p?.message} hint="Value between 0 and 1. Leave blank to use p = 0.5 (conservative)." tooltip="The expected prevalence or proportion in the population. If entirely unknown, p = 0.5 maximizes the required sample size (safest bet).">
           <Input id="p" type="number" step="any" min="0.0001" max="0.9999" placeholder="e.g. 0.3 (leave blank for p=0.5)" error={!!errors.p} {...register("p", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Margin of Error (E)" id="E" error={errors.E?.message} hint="Maximum acceptable error around the proportion estimate.">
+        <FormField label="Margin of Error (E)" id="E" error={errors.E?.message} hint="Maximum acceptable error around the proportion estimate." tooltip="e.g. For ±5% precision around the estimate, enter 0.05.">
           <Input id="E" type="number" step="any" min="0.0001" placeholder="e.g. 0.05" error={!!errors.E} {...register("E", { valueAsNumber: true })} />
         </FormField>
 
@@ -97,11 +97,11 @@ export default function ProportionForm() {
         <hr className="border-gray-200" />
         <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (optional)</p>
 
-        <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="Expected proportion of non-responses, e.g. 0.1 = 10%.">
+        <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="Expected proportion of non-responses, e.g. 0.1 = 10%." tooltip="Inflates sample size to account for subjects who refuse to participate or drop out.">
           <Input id="nonResponseRate" type="number" step="any" min="0" max="0.9999" placeholder="e.g. 0.1" error={!!errors.nonResponseRate} {...register("nonResponseRate", { valueAsNumber: true })} />
         </FormField>
 
-        <FormField label="Design Effect (DEFF)" id="designEffect" error={errors.designEffect?.message} hint="Cluster or complex sampling multiplier, ≥ 1.">
+        <FormField label="Design Effect (DEFF)" id="designEffect" error={errors.designEffect?.message} hint="Cluster or complex sampling multiplier, ≥ 1." tooltip="If using complex sampling like cluster sampling, deff adjusts for loss of precision compared to Simple Random Sampling.">
           <Input id="designEffect" type="number" step="any" min="1" placeholder="e.g. 1.5" error={!!errors.designEffect} {...register("designEffect", { valueAsNumber: true })} />
         </FormField>
 

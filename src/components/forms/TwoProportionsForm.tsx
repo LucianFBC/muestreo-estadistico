@@ -108,13 +108,13 @@ export default function TwoProportionsForm() {
           <FormField label="Proportion Group 1 (p₁)" id="p1" error={errors.p1?.message} hint="0 < p₁ < 1">
             <Input id="p1" type="number" step="any" min="0.0001" max="0.9999" placeholder="e.g. 0.4" error={!!errors.p1} {...register("p1", { valueAsNumber: true })} />
           </FormField>
-          <FormField label="Proportion Group 2 (p₂)" id="p2" error={errors.p2?.message} hint="0 < p₂ < 1, p₁ ≠ p₂">
+          <FormField label="Proportion Group 2 (p₂)" id="p2" error={errors.p2?.message} hint="0 < p₂ < 1, p₁ ≠ p₂" tooltip="Must be different from Group 1 to calculate the minimum detectable difference (p₁ - p₂).">
             <Input id="p2" type="number" step="any" min="0.0001" max="0.9999" placeholder="e.g. 0.6" error={!!errors.p2} {...register("p2", { valueAsNumber: true })} />
           </FormField>
         </div>
 
         <hr className="border-gray-200" />
-        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (optional)</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Adjustments (per group)</p>
 
         <FormField label="Non-response Rate (r)" id="nonResponseRate" error={errors.nonResponseRate?.message} hint="e.g. 0.1 = 10%">
           <Input id="nonResponseRate" type="number" step="any" min="0" max="0.9999" placeholder="e.g. 0.1" error={!!errors.nonResponseRate} {...register("nonResponseRate", { valueAsNumber: true })} />

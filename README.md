@@ -71,7 +71,20 @@ npm install
 npm run dev
 ```
 
+> **Note for Windows Users:** If you experience `(os error 3)` related to Turbopack when running `npm run dev`, use the fallback webpack command instead:
+> ```bash
+> npm run dev:webp
+> ```
+
 Open http://localhost:3000.
+
+---
+
+## Recent Updates (v1.1)
+
+- **Native PDF Export:** Added a clean print-to-PDF button on the results card that hides all UI elements except the math results.
+- **Contextual Tooltips:** Added hovering tooltips `(?)` to complex form fields (like *Design Effect* and *Non-response Rate*) to guide users without cluttering the screen.
+- **Stability:** Fallback script for Webpack (`dev:webp`) included in `package.json` to prevent Next.js 16 Turbopack crashes on Windows.
 
 ---
 
